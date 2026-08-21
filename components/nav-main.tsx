@@ -6,6 +6,7 @@ import {
   BarChartIcon,
   FolderIcon,
   UsersIcon,
+  MapPinnedIcon,
 } from "lucide-react"
 
 import {
@@ -35,6 +36,11 @@ export function NavMain() {
       title: "Fechamentos",
       url: "/admin/fechamentos",
       iconName: "chart",
+    },
+    {
+      title: "Levantamento",
+      url: "/admin/levantamento",
+      iconName: "map",
     },
     {
       title: "Relatórios",
@@ -70,6 +76,8 @@ export function NavMain() {
         return <FolderIcon />
       case "users":
         return <UsersIcon />
+      case "map":
+        return <MapPinnedIcon />
       default:
         return <LayoutDashboardIcon />
     }
@@ -96,5 +104,4 @@ export function NavMain() {
     </SidebarGroup>
   )
 }
-
 

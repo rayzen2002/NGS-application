@@ -1,4 +1,4 @@
-import { pgEnum, pgTable, integer, varchar, timestamp, boolean } from "drizzle-orm/pg-core";
+import { pgEnum, pgTable, integer, varchar, timestamp, boolean, index } from "drizzle-orm/pg-core";
 // Definindo ENUMs
 export const userRoleEnum = pgEnum("user_role", ["admin", "backofficer", "supervisor", "seller"]);
 export const activityTypeEnum = pgEnum("activity_type", ["cotacao", "fechamento", "servico"]);
@@ -22,8 +22,17 @@ export const reportsTable = pgTable("reports", {
   activity_type: activityTypeEnum(),
   customer: varchar({ length: 255 }).notNull(),
   trello_card_url: varchar({ length: 500 }),
+  state: varchar({ length: 2 }),
+  trello_card_title: varchar({ length: 1000 }),
+  state_synced_at: timestamp(),
+  state_sync_status: varchar({ length: 32 }),
+  state_sync_error: varchar({ length: 500 }),
   additional_info: varchar({ length: 1000 }), // campo opcional para observações
-});
+}, (table) => [
+  index("reports_closing_state_idx").on(table.activity_type, table.state),
+  index("reports_state_sync_status_idx").on(table.activity_type, table.state_sync_status),
+  index("reports_started_at_idx").on(table.started_at),
+]);
 
 export const fechamentoPagamentosTable = pgTable("fechamento_pagamentos", {
   report_id: integer().primaryKey().references(() => reportsTable.id, { onDelete: "cascade" }),

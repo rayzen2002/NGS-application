@@ -6,6 +6,7 @@
     "dev": "next dev",
     "dev:services": "npm run services:up && next dev",
     "build": "next build",
+    "test": "tsx --test lib/**/*.test.ts",
     "start": "next start",
     "lint": "next lint",
     "services:up": "docker compose -f infra/compose.yaml up -d",
