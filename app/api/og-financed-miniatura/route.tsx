@@ -25,7 +25,6 @@ function getHoraBrasil() {
   });
 
   const formatado = formatter.format(agora);
-  // Resultado: "29/12/2024 14:30:00"
 
   const [dataParte, horaParte] = formatado.split(" ");
   const [dia, mes, ano] = dataParte.split("/");
@@ -50,8 +49,8 @@ const getImageSrc = (language: string, salesTeam: string) => {
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
-    // Obter dados do formulário
 
+    // Obter dados do formulário
     const customerName =
       searchParams.get("customersNames")?.slice(0, MAX_NAME_LENGTH) ||
       "Cliente";
@@ -61,15 +60,19 @@ export async function GET(request: Request) {
     const address =
       searchParams.get("address")?.slice(0, MAX_ADDRESS_LENGTH) ||
       "Endereço não informado";
+
     // const optionADueToday = searchParams.get('optionADueToday') || '0';
     const optionBDueToday = searchParams.get("optionBDueToday") || "0";
     const optionCDueToday = searchParams.get("optionCDueToday") || "0";
+
     // const optionAMonthly = searchParams.get('optionAMonthly') || '0';
     const optionBMonthly = searchParams.get("optionBMonthly") || "0";
     const optionCMonthly = searchParams.get("optionCMonthly") || "0";
+
     // Valor à vista de cada opção (inserido manualmente no formulário)
     const optionBCashPrice = searchParams.get("optionBCashPrice") || "0";
     const optionCCashPrice = searchParams.get("optionCCashPrice") || "0";
+
     const fee = searchParams.get("fee") || "250";
     const numberOfPayments = searchParams.get("paymentOptions") || "6";
     const language = searchParams.get("language") || "Português";
@@ -79,12 +82,15 @@ export async function GET(request: Request) {
 
     const backofficerNameInitial = backofficerName.slice(0, 2);
     const salesTeamNameInitial = sellerTeamName.charAt(5);
+
     const { dia, mes, ano, hora } = getHoraBrasil();
+
     const code =
       backofficerNameInitial + salesTeamNameInitial + dia + mes + ano + hora;
+
     // Gerar a imagem correta com base no idioma e no time
     const imageSrc = getImageSrc(language, sellerTeamName);
-    // const font = await fontData
+
     return new ImageResponse(
       <div
         style={{
@@ -101,24 +107,24 @@ export async function GET(request: Request) {
         <img src={imageSrc} width={1920} height={1080} />
 
         {/* Dados principais */}
-        <div tw="flex absolute top-71 left-27 w-135 h-27  text-start items-center  overflow-hidden  ">
+        <div tw="flex absolute top-71 left-27 w-135 h-27 text-start items-center overflow-hidden">
           <p
-            tw={`${customerName.length > 120 ? "text-xl " : customerName.length > 70 ? "text-2xl" : "text-3xl"}  truncate`}
+            tw={`${customerName.length > 120 ? "text-xl " : customerName.length > 70 ? "text-2xl" : "text-3xl"} truncate`}
           >
             {customerName}
           </p>
         </div>
 
-        <div tw="flex absolute top-108 left-27 w-135 h-27 text-start items-center  overflow-hidden ">
+        <div tw="flex absolute top-108 left-27 w-135 h-27 text-start items-center overflow-hidden">
           <p
-            tw={`${vehicles.length > 120 ? "text-xl " : vehicles.length > 70 ? "text-2xl" : "text-3xl"}  truncate`}
+            tw={`${vehicles.length > 120 ? "text-xl " : vehicles.length > 70 ? "text-2xl" : "text-3xl"} truncate`}
           >
             {vehicles}
           </p>
         </div>
 
-        <div tw="absolute top-[145] left-[26] flex overflow-hidden items-center w-135 h-27 ">
-          <p tw="text-3xl ">{address}</p>
+        <div tw="absolute top-[145] left-[26] flex overflow-hidden items-center w-135 h-27">
+          <p tw="text-3xl">{address}</p>
         </div>
 
         <div tw="flex absolute top-[132] right-[248] w-[40] justify-center items-center">
@@ -129,37 +135,42 @@ export async function GET(request: Request) {
 
         {/* Opção B */}
         <div tw="flex absolute top-[160] right-[190] w-[40] justify-center items-center">
-          <p tw="text-[33px]  text-5xl font-bold" style={{}}>
+          <p tw="text-[33px] text-5xl font-bold">
             ${(parseFloat(optionBDueToday) + parseInt(fee)).toFixed(2)}
           </p>
         </div>
+
         <div tw="flex absolute top-[160] right-[120] w-[40] justify-center items-center">
-          <p tw="text-[33px]  text-5xl font-bold " style={{}}>
+          <p tw="text-[33px] text-5xl font-bold">
             ${parseFloat(optionBMonthly).toFixed(2)}
           </p>
         </div>
+
         <div tw="flex absolute top-[160] right-[49] w-[40] justify-center items-center">
-          <p tw="text-[33px]  text-5xl font-bold" style={{}}>
-            ${parseFloat(optionBCashPrice).toFixed(2)}
+          <p tw="text-[33px] text-5xl font-bold">
+            ${(parseFloat(optionBCashPrice) + parseInt(fee)).toFixed(2)}
           </p>
         </div>
 
         {/* Opção C */}
         <div tw="flex absolute top-[205] right-[190] w-[40] justify-center items-center">
-          <p tw="text-[33px] text-5xl font-bold" style={{}}>
+          <p tw="text-[33px] text-5xl font-bold">
             ${(parseFloat(optionCDueToday) + parseInt(fee)).toFixed(2)}
           </p>
         </div>
+
         <div tw="flex absolute top-[205] right-[120] w-[40] justify-center items-center">
-          <p tw="text-[33px] text-5xl font-bold" style={{}}>
+          <p tw="text-[33px] text-5xl font-bold">
             ${parseFloat(optionCMonthly).toFixed(2)}
           </p>
         </div>
+
         <div tw="flex absolute top-[205] right-[49] w-[40] justify-center items-center">
-          <p tw="text-[33px] text-5xl font-bold" style={{}}>
-            ${parseFloat(optionCCashPrice).toFixed(2)}
+          <p tw="text-[33px] text-5xl font-bold">
+            ${(parseFloat(optionCCashPrice) + parseInt(fee)).toFixed(2)}
           </p>
         </div>
+
         <div tw="flex absolute bottom-[0] right-[20] justify-center items-center">
           <p
             tw="text-xl text-white"
@@ -181,7 +192,7 @@ export async function GET(request: Request) {
       },
     );
   } catch (error) {
-    console.error("Erro ao gerar a imagem:", error);
+    console.error("Erro ao gerar imagem:", error);
     return new Response("Erro ao gerar imagem", { status: 500 });
   }
 }

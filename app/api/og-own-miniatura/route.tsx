@@ -28,7 +28,6 @@ function getHoraBrasil() {
   });
 
   const formatado = formatter.format(agora);
-  // Resultado: "29/12/2024 14:30:00"
 
   const [dataParte, horaParte] = formatado.split(" ");
   const [dia, mes, ano] = dataParte.split("/");
@@ -57,8 +56,8 @@ const getImageSrc = (
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
-    // Obter dados do formulário
 
+    // Obter dados do formulário
     const customerName =
       searchParams.get("customersNames")?.slice(0, MAX_NAME_LENGTH) ||
       "Cliente";
@@ -68,19 +67,24 @@ export async function GET(request: Request) {
     const address =
       searchParams.get("address")?.slice(0, MAX_ADDRESS_LENGTH) ||
       "Endereço não informado";
+
     const optionADueToday = searchParams.get("optionADueToday") || "0";
     const optionBDueToday = searchParams.get("optionBDueToday") || "0";
     const optionCDueToday = searchParams.get("optionCDueToday") || "0";
+
     const optionAMonthly = searchParams.get("optionAMonthly") || "0";
     const optionBMonthly = searchParams.get("optionBMonthly") || "0";
     const optionCMonthly = searchParams.get("optionCMonthly") || "0";
+
     // Valor à vista de cada opção (inserido manualmente no formulário)
     const optionACashPrice = searchParams.get("optionACashPrice") || "0";
     const optionBCashPrice = searchParams.get("optionBCashPrice") || "0";
     const optionCCashPrice = searchParams.get("optionCCashPrice") || "0";
+
     const fee = searchParams.get("fee") || "250";
     const numberOfPayments = searchParams.get("paymentOptions") || "6";
     const language = searchParams.get("language") || "Português";
+
     // O formulário envia "isFinanced" (e não "isFinanciado")
     const isFinanciado = searchParams.get("isFinanced") === "true";
 
@@ -88,17 +92,15 @@ export async function GET(request: Request) {
     const sellerTeamName = searchParams.get("salesTeam") || "null";
 
     const backofficerNameInitial = backofficerName.slice(0, 2);
-
     const salesTeamNameInitial = sellerTeamName.charAt(5);
 
     const { dia, mes, ano, hora } = getHoraBrasil();
+
     const code =
       backofficerNameInitial + salesTeamNameInitial + dia + mes + ano + hora;
 
     // Gerar a imagem correta com base no financiamento e idioma
     const imageSrc = getImageSrc(isFinanciado, language, sellerTeamName);
-
-    // const font = await fontData
 
     return new ImageResponse(
       <div
@@ -121,34 +123,25 @@ export async function GET(request: Request) {
             {parseInt(numberOfPayments) - 1}x
           </p>
         </div>
-        <div tw="flex absolute top-70 left-27 w-135 h-28  text-start items-center  overflow-hidden  ">
+
+        <div tw="flex absolute top-70 left-27 w-135 h-28 text-start items-center overflow-hidden">
           <p
-            tw={`${customerName.length > 120 ? "text-xl " : customerName.length > 70 ? "text-2xl" : "text-3xl"}  truncate`}
+            tw={`${customerName.length > 120 ? "text-xl " : customerName.length > 70 ? "text-2xl" : "text-3xl"} truncate`}
           >
             {customerName}
           </p>
         </div>
-        {/* <div tw="absolute top-[113] left-[26] flex overflow-hidden w-[150]">
-            <p tw="text-2xl  text-black text-right">
-              {vehicles}
-            </p>
-          </div> */}
-        <div tw="flex absolute top-108 left-27 w-135 h-27 text-start items-center  overflow-hidden ">
+
+        <div tw="flex absolute top-108 left-27 w-135 h-27 text-start items-center overflow-hidden">
           <p
-            tw={`${vehicles.length > 120 ? "text-xl " : vehicles.length > 70 ? "text-2xl" : "text-3xl"}  truncate`}
+            tw={`${vehicles.length > 120 ? "text-xl " : vehicles.length > 70 ? "text-2xl" : "text-3xl"} truncate`}
           >
             {vehicles}
           </p>
         </div>
 
-        {/* <div tw="flex absolute top-108 left-27 w-[135px] h-[23px] text-start items-center bg-red-500">
-            <p tw={`${vehicles.length > 100 ? 'text-xl' : vehicles.length > 70 ? 'text-2xl' : 'text-3xl'}`}>
-              {vehicles}
-            </p>
-          </div> */}
-
         <div tw="absolute top-[145] left-[26] flex overflow-hidden items-center w-135 h-27">
-          <p tw="text-3xl ">{address}</p>
+          <p tw="text-3xl">{address}</p>
         </div>
 
         {/* Opção A */}
@@ -157,14 +150,16 @@ export async function GET(request: Request) {
             ${truncateValue(parseFloat(optionADueToday) + parseInt(fee))}
           </p>
         </div>
+
         <div tw="flex absolute top-[140] right-[122] w-[40] justify-center items-center">
           <p tw="text-[33px] text-5xl font-bold">
             ${truncateValue(parseFloat(optionAMonthly))}
           </p>
         </div>
+
         <div tw="flex absolute top-[140] right-[51] w-[40] justify-center items-center">
           <p tw="text-[33px] text-5xl font-bold">
-            ${truncateValue(parseFloat(optionACashPrice))}
+            ${truncateValue(parseFloat(optionACashPrice) + parseInt(fee))}
           </p>
         </div>
 
@@ -174,14 +169,16 @@ export async function GET(request: Request) {
             ${truncateValue(parseFloat(optionBDueToday) + parseInt(fee))}
           </p>
         </div>
+
         <div tw="flex absolute top-[178] right-[122] w-[40] justify-center items-center">
           <p tw="text-[33px] text-5xl font-bold">
             ${truncateValue(parseFloat(optionBMonthly))}
           </p>
         </div>
+
         <div tw="flex absolute top-[178] right-[51] w-[40] justify-center items-center">
           <p tw="text-[33px] text-5xl font-bold">
-            ${truncateValue(parseFloat(optionBCashPrice))}
+            ${truncateValue(parseFloat(optionBCashPrice) + parseInt(fee))}
           </p>
         </div>
 
@@ -191,16 +188,19 @@ export async function GET(request: Request) {
             ${truncateValue(parseFloat(optionCDueToday) + parseInt(fee))}
           </p>
         </div>
+
         <div tw="flex absolute top-[216] right-[122] w-[40] justify-center items-center">
           <p tw="text-[33px] text-5xl font-bold">
             ${truncateValue(parseFloat(optionCMonthly))}
           </p>
         </div>
+
         <div tw="flex absolute top-[216] right-[51] w-[40] justify-center items-center">
           <p tw="text-[33px] text-5xl font-bold">
-            ${truncateValue(parseFloat(optionCCashPrice))}
+            ${truncateValue(parseFloat(optionCCashPrice) + parseInt(fee))}
           </p>
         </div>
+
         <div tw="flex absolute bottom-[0] right-[20] justify-center items-center">
           <p
             tw="text-xl text-white"
